@@ -1,0 +1,412 @@
+<!-- ==================== MAIN CONTENT (VILLAGE TRADITIONAL PAGE) ==================== -->
+<!-- Google Fonts और CSS Styles -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Yatra+One&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --village-primary: #b33939;   /* Traditional Indian Earthy Red / Saffron */
+        --village-secondary: #cd6133; /* Rust Orange (Mitti aur Safa Touch) */
+        --village-accent: #ffb142;    /* Marigold Yellow / Gold */
+        --light-bg: #fffbf4;          /* Warm Earthy Cream Background */
+        --text-dark: #2c1d11;
+        --text-muted: #7f6b5b;
+        --shadow: 0 10px 25px rgba(179, 57, 57, 0.06);
+    }
+
+    .village-page-container {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 0 25px;
+        font-family: 'Montserrat', sans-serif;
+        color: var(--text-dark);
+        background-color: #fff;
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    .village-hero {
+        background: linear-gradient(rgba(44, 15, 11, 0.7), rgba(179, 57, 57, 0.4)), 
+                    url('https://images.unsplash.com/photo-1561489422-45e392d4b280?q=80&w=1600') no-repeat center center/cover;
+        height: 55vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .village-hero h1 {
+        font-family: 'Yatra One', cursive;
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        color: var(--village-accent);
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+    }
+
+    .village-hero p {
+        font-size: 1.3rem;
+        color: #fff;
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .village-hero .cta-btn {
+        background: var(--village-primary);
+        color: white;
+        padding: 12px 35px;
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+        border: 2px solid var(--village-accent);
+        transition: 0.3s;
+    }
+
+    .village-hero .cta-btn:hover {
+        background: var(--village-accent);
+        color: var(--text-dark);
+        border-color: var(--village-primary);
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section-title {
+        font-family: 'Cinzel', serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        text-align: center;
+        margin: 70px 0 40px;
+        color: var(--village-primary);
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 100px;
+        height: 2px;
+        background: linear-gradient(to right, transparent, var(--village-accent), transparent);
+        margin: 12px auto 0;
+    }
+
+    /* ==================== PRODUCT GRID & CARDS ==================== */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        margin-bottom: 30px;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 1px solid #ebdcd0;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(179, 57, 57, 0.12);
+        border-color: var(--village-secondary);
+    }
+
+    .img-container {
+        height: 400px;
+        overflow: hidden;
+        background-color: var(--light-bg);
+        position: relative;
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .img-container img {
+        transform: scale(1.06);
+    }
+
+    .tag-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--village-primary);
+        color: white;
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .product-details {
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .product-details h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.4;
+    }
+
+    .price-box {
+        margin-bottom: 18px;
+    }
+
+    .current-price {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--village-primary);
+    }
+
+    .old-price {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+        margin-left: 10px;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+        background: var(--village-primary);
+        color: white;
+        border: none;
+        padding: 13px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .add-cart-btn:hover {
+        background: var(--village-secondary);
+        color: white;
+    }
+</style>
+
+<!-- Village Traditional Hero Banner -->
+<section class="village-hero">
+    <h1>हमारी संस्कृति, हमारा गौरव</h1>
+    <p>गाँव के पारंपरिक और शुद्ध खादी-सूती पहनावे | विष्णु क्लॉथ स्टोर विशेष</p>
+    <a href="#pagadi-section" class="cta-btn">कलेक्शन देखें</a>
+</section>
+
+<main class="village-page-container">
+
+    <!-- SECTION 1: SHAHI PAGADI & SAFA -->
+    <h2 class="section-title" id="pagadi-section">शाही पगड़ी एवं साफ़ा (Pagadi)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge">शानदार</span>
+                <img src="https://m.media-amazon.com/images/I/61KBTBEikJS.jpg" alt="Marwari Pagadi">
+            </div>
+            <div class="product-details">
+                <h3>पारंपरिक पंचरंगी जोधपुरी साफ़ा (पगड़ी)</h3>
+                <div class="price-box">
+                    <span class="current-price">₹450</span><span class="old-price">₹899</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/410yz3EChSL._AC_UY1100_.jpg" alt="Cotton Safa">
+            </div>
+            <div class="product-details">
+                <h3>शुद्ध सूती सुफेद मारवाड़ी पगड़ी</h3>
+                <div class="price-box">
+                    <span class="current-price">₹299</span><span class="old-price">₹599</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://tiimg.tistatic.com/fp/2/008/042/mens-lace-stones-fancy-safa-turban-pagdi-for-wedding--443.jpg" alt="Wedding Pagadi">
+            </div>
+            <div class="product-details">
+                <h3>विवाह विशेष ज़री वर्क बंधेज सफ़ा</h3>
+                <div class="price-box">
+                    <span class="current-price">₹650</span><span class="old-price">₹1,200</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 2: TRADITIONAL DHOTI KURTA SET -->
+    <h2 class="section-title">धोती कुर्ता सेट (Dhoti Kurta)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background:#cd6133;">शुद्ध सूती</span>
+                <img src="https://sojanya.com/cdn/shop/files/SJR-118-SJDhoti_1001_2_8ff9edcc-9182-4472-8a9d-321f28a25a89.jpg?crop=center&height=1403&v=1751284665&width=1080" alt="White Dhoti Kurta">
+            </div>
+            <div class="product-details">
+                <h3>खादी कॉटन सुफेद धोती-कुर्ता सेट</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,299</span><span class="old-price">₹2,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/71TvIqnypeL._AC_UY1100_.jpg" alt="Silk Dhoti Kurta">
+            </div>
+            <div class="product-details">
+                <h3>रेशमी जरी बॉर्डर धोती एवं कुर्ता सेट</h3>
+                <div class="price-box">
+                    <span class="current-price">₹2,199</span><span class="old-price">₹3,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://assets0.mirraw.com/images/11836268/04KM09_1_zoom.jpg?1694528394" alt="Readymade Dhoti">
+            </div>
+            <div class="product-details">
+                <h3>रेडीमेड रेयॉन धोती कुर्ता (पहनने में आसान)</h3>
+                <div class="price-box">
+                    <span class="current-price">₹999</span><span class="old-price">₹1,850</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 3: HERITAGE LUDI & ODHNI -->
+    <h2 class="section-title">पारंपरिक लूड़ी एवं ओढ़नी (Ludi)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background:#ffb142; color:#000;">Best Selling</span>
+                <img src="https://m.media-amazon.com/images/I/91xw6NVjqmL._AC_UY1100_.jpg" alt="Ludi">
+            </div>
+            <div class="product-details">
+                <h3>मारवाड़ी गोटा-पत्ती लाल लूड़ी ओढ़नी</h3>
+                <div class="price-box">
+                    <span class="current-price">₹850</span><span class="old-price">₹1,599</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/81hHNy8ElBL._AC_UY1100_.jpg" alt="Bandhani Odhni">
+            </div>
+            <div class="product-details">
+                <h3>शुद्ध बंधेज पीला-पोमचा ओढ़नी (जच्चा विशेष)</h3>
+                <div class="price-box">
+                    <span class="current-price">₹599</span><span class="old-price">₹1,199</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://desilooklifestyle.com/cdn/shop/products/5110e257-9f8d-48cc-b241-74f4463894a7.jpg?v=1710416050" alt="Heavy Chunri">
+            </div>
+            <div class="product-details">
+                <h3>कढ़ाई वर्क वाली सुहाग चुनड़ी (लूड़ी)</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,150</span><span class="old-price">₹2,200</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 4: CLASSIC RURAL KURTAS -->
+    <h2 class="section-title">देसी एवं आरामदायक कुर्ते (Kurta)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://tiimg.tistatic.com/fp/1/007/817/ladies-fashionable-3-4-sleeves-and-round-neck-stylish-printed-cotton-kurta-582.jpg" alt="Khadi Kurta">
+            </div>
+            <div class="product-details">
+                <h3>देसी सूती खादी गोल गला कुर्ता (Full Sized)</h3>
+                <div class="price-box">
+                    <span class="current-price">₹499</span><span class="old-price">₹899</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge">पॉकेट वाला</span>
+                <img src="https://tiimg.tistatic.com/fp/1/007/635/skin-friendly-round-neck-3-4th-sleeve-beautifully-designed-plain-yellow-ladies-kurta--536.jpg" alt="Casual Kurta">
+            </div>
+            <div class="product-details">
+                <h3>दैनिक उपयोग के लिए मजबूत लिनन कुर्ता</h3>
+                <div class="price-box">
+                    <span class="current-price">₹550</span><span class="old-price">₹999</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://rangita.com/cdn/shop/files/WE-SS25-DO-SK-2503_1_5083decb-6675-4d23-a486-444fcc4ac981.webp?v=1747483864&width=1100" alt="Festive Kurta">
+            </div>
+            <div class="product-details">
+                <h3>त्योहार विशेष कसीदाकारी (Embroidery) कुर्ता</h3>
+                <div class="price-box">
+                    <span class="current-price">₹799</span><span class="old-price">₹1,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="villagePageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // 'Add to Cart' क्लिक करने का फंक्शन
+    function villagePageCartUpdate() {
+        alert('सामान को आपकी झोली (Cart) में जोड़ दिया गया है! 🛍️🌾');
+        
+        // यह कोड आपके हेडर में 'cart-counter' या 'cart-btn' आईडी को ऑटोमैटिक अपडेट कर देगा
+        const mainNavCart = document.getElementById('cart-counter') || document.getElementById('cart-btn');
+        if(mainNavCart) {
+            let currentCount = parseInt(mainNavCart.innerText.replace(/[^0-9]/g, '')) || 0;
+            currentCount++;
+            mainNavCart.innerText = `Cart (${currentCount})`;
+        }
+    }
+</script>
+<!-- ==================== END OF VILLAGE TRADITIONAL PAGE ==================== -->

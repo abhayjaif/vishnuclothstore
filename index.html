@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu Cloth Store | Premium Indian & Modern Wear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        :root {
+            --primary-color: #800020; /* Deep Burgundy / Maroon (Traditional Indian Touch) */
+            --accent-color: #d4af37;  /* Metallic Gold */
+            --dark-color: #222222;
+            --light-color: #f9f9f9;
+            --text-muted: #777777;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== HEADER & NAV ==================== */
+        header {
+            background: #fff;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h2 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-weight: 600;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRre0Pevon6E81milm8JAs4oeOnb7CQvRLmJw&s') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .hero .btn {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .hero .btn:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        /* ==================== CATEGORIES SECTION ==================== */
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            margin: 60px 0 30px;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* ==================== PRODUCT GRID ==================== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 380px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-container {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: var(--dark-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .buy-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><h2>VISHNU CLOTH<span>STORE</span></h2></div>
+                <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="kids.html">Kids</a></li>
+                <li><a href="village.html">Village Traditional</a></li>
+</ul>
+               
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Festive & Summer Collection 2026</h1>
+        <p>Celebrate Indian Traditions With Style | Up to 50% Off</p>
+        <a href="#women-section" class="btn">Shop Collection</a>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title" id="women-section">Women's Premium Wear</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=500" alt="Royal Saree">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Women Ethnic</span>
+                    <h3>Handcrafted Banarasi Silk Saree</h3>
+                    <div class="price-container">
+                        <span class="price">₹4,999</span><span class="old-price">₹8,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=500" alt="Anarkali Suit">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Women Festive</span>
+                    <h3>Designer Anarkali Salwar Suit</h3>
+                    <div class="price-container">
+                        <span class="price">₹2,899</span><span class="old-price">₹4,500</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://clothsvilla.com/cdn/shop/files/chic-red-georgette-dress-with-elegant-prints-ready-to-wear_2_1066x.jpg?v=1728121800">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Women Indo-Western</span>
+                    <h3>Elegant Evening Georgette Dress</h3>
+                    <div class="price-container">
+                        <span class="price">₹2,199</span><span class="old-price">₹3,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title" id="men-section">Men's Royal Collection</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://imagescdn.tasva.com/img/app/product/1/1078589-16671109.jpg">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Men Wedding Wear</span>
+                    <h3>Royal Embroidered Wedding Sherwani</h3>
+                    <div class="price-container">
+                        <span class="price">₹8,499</span><span class="old-price">₹14,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://www.arrabi.in/cdn/shop/files/1_cc1c82d5-9a5f-4d45-98d6-f4b14e84fc7c.jpg?v=1719991091">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Men Ethnic</span>
+                    <h3>Premium Cotton Kurta Pajama Set</h3>
+                    <div class="price-container">
+                        <span class="price">₹1,499</span><span class="old-price">₹2,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.pinimg.com/736x/2e/52/22/2e5222affa6c4b86e31264c5b3428681.jpg">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Men Formal</span>
+                    <h3>Slim Fit Luxury Party Blazer</h3>
+                    <div class="price-container">
+                        <span class="price">₹3,499</span><span class="old-price">₹5,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title" id="kids-section">Kids Ethnic & Casuals</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://www.fayonkids.com/cdn/shop/files/pret-yellow-silk-kurta-and-orange-print-dhoti-for-boys-1195936547.webp?v=1759489159&width=713">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Kids Boys</span>
+                    <h3>Boys Silk Kurta Dhoti Set</h3>
+                    <div class="price-container">
+                        <span class="price">₹1,199</span><span class="old-price">₹1,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.meesho.com/images/products/508789582/2ye6v_512.webp?width=512">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Kids Casual</span>
+                    <h3>Cute Denim Jacket & Pant Set</h3>
+                    <div class="price-container">
+                        <span class="price">₹1,299</span><span class="old-price">₹1,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.meesho.com/images/products/659855188/qhaav_512.webp?width=512">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Kids Girls</span>
+                    <h3>Mini Cotton Lehenga Choli Set</h3>
+                    <div class="price-container">
+                        <span class="price">₹1,599</span><span class="old-price">₹2,500</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 class="section-title" id="traditional-section">Village Traditional & Handloom</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://thejaipurstudio.com/cdn/shop/files/DSC7120_fb90cdcc-e392-4971-a2da-1b8ae2b6e911.jpg?v=1777969044&width=3000">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Traditional Rajasthani</span>
+                    <h3>Handcrafted Bandhani Jaipuri Dupatta</h3>
+                    <div class="price-container">
+                        <span class="price">₹799</span><span class="old-price">₹1,499</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://i.etsystatic.com/22855748/r/il/b1e3a6/7248674872/il_570xN.7248674872_5h9p.jpg">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Traditional Heritage</span>
+                    <h3>Pure Khadi Handloom Cotton Kurta</h3>
+                    <div class="price-container">
+                        <span class="price">₹1,200</span><span class="old-price">₹1,999</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://m.media-amazon.com/images/I/710DJMTgklL._AC_UY1100_.jpg">
+                </div>
+                <div class="product-info">
+                    <span class="category-tag">Traditional South</span>
+                    <h3>Authentic Kanjeevaram Cotton Saree</h3>
+                    <div class="price-container">
+                        <span class="price">₹3,200</span><span class="old-price">₹5,000</span>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Vishnu Cloth Store. All Rights Reserved.</p>
+            <p>Made with ❤️ for Indian Heritage & Fashion.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart Logic
+        let cartCount = 0;
+        const cartCounterDisplay = document.getElementById('cart-counter');
+
+        function addToCart() {
+            cartCount++;
+            cartCounterDisplay.innerText = `Cart (${cartCount})`;
+            alert('Aapka product Cart mein jod diya gaya hai! 🛍️');
+        }
+
+        // Smooth Scroll for Navigation links
+        document.querySelectorAll('nav ul li a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                // Active class change
+                document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

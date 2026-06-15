@@ -1,0 +1,415 @@
+<!-- ==================== MAIN CONTENT (KIDS' EXCLUSIVE PAGE) ==================== -->
+<!-- Google Fonts और CSS Styles -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --kids-primary: #ff5e7e;   /* Vibrant Festive Pink (Kids Friendly) */
+        --kids-secondary: #4bc0c0; /* Bright Teal Blue */
+        --kids-accent: #ffcd3c;    /* Playful Sunshine Yellow */
+        --light-bg: #fffbf2;       /* Warm Soft Cream Background */
+        --text-dark: #2c2523;
+        --text-muted: #8c7b78;
+        --shadow: 0 10px 25px rgba(255, 94, 126, 0.08);
+    }
+
+    .kids-page-container {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 0 25px;
+        font-family: 'Montserrat', sans-serif;
+        color: var(--text-dark);
+        background-color: #fff;
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    .kids-hero {
+        background: linear-gradient(rgba(44, 20, 25, 0.6), rgba(255, 94, 126, 0.3)), 
+                    url('https://images.unsplash.com/photo-1607453813894-2241a42f620d?q=80&w=1600') no-repeat center center/cover;
+        height: 55vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .kids-hero h1 {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 3.8rem;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .kids-hero p {
+        font-size: 1.3rem;
+        color: var(--kids-accent);
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .kids-hero .cta-btn {
+        background: var(--kids-accent);
+        color: var(--text-dark);
+        padding: 12px 35px;
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+        border-radius: 50px;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 205, 60, 0.4);
+    }
+
+    .kids-hero .cta-btn:hover {
+        background: white;
+        color: var(--kids-primary);
+        transform: scale(1.05);
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 700;
+        text-align: center;
+        margin: 70px 0 40px;
+        color: var(--kids-primary);
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '⭐';
+        display: block;
+        font-size: 1.2rem;
+        text-align: center;
+        margin-top: 5px;
+        color: var(--kids-accent);
+    }
+
+    /* ==================== PRODUCT GRID & CARDS ==================== */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        margin-bottom: 30px;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 2px dashed #ffe6eb;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px) rotate(0.5deg);
+        border-color: var(--kids-primary);
+        box-shadow: 0 15px 35px rgba(255, 94, 126, 0.15);
+    }
+
+    .img-container {
+        height: 380px;
+        overflow: hidden;
+        background-color: var(--light-bg);
+        position: relative;
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .img-container img {
+        transform: scale(1.05);
+    }
+
+    .tag-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--kids-secondary);
+        color: white;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 20px;
+    }
+
+    .product-details {
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .product-details h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .price-box {
+        margin-bottom: 18px;
+    }
+
+    .current-price {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--kids-primary);
+    }
+
+    .old-price {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+        margin-left: 10px;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+        background: var(--kids-primary);
+        color: white;
+        border: none;
+        padding: 13px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s;
+        border-radius: 50px;
+        box-shadow: 0 4px 10px rgba(255, 94, 126, 0.2);
+    }
+
+    .add-cart-btn:hover {
+        background: var(--text-dark);
+        color: white;
+        box-shadow: none;
+    }
+</style>
+
+<!-- Kids' Hero Banner -->
+<section class="kids-hero">
+    <h1>Super Style For Little Stars</h1>
+    <p>Comfy, Colorful & Trendy Outfits For Your Kids | Flat 50% Off</p>
+    <a href="#boys-ethnic" class="cta-btn">Shop Kids Collection</a>
+</section>
+
+<main class="kids-page-container">
+
+    <!-- SECTION 1: LITTLE PRINCE ETHNIC WEAR -->
+    <h2 class="section-title" id="boys-ethnic">Little Prince (Boys Ethnic)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background: #ffcd3c; color: #000;">Festive Hit</span>
+                <img src="https://www.thenesavu.com/cdn/shop/files/nesavu-silk-dhoti-set-for-boys-royal-wedding-motif-style-boys-dothi-set-12-3m-red-thenesavu-bes725a-12-nesavu-boys-cream-red-dhoti-kurta-set-cotton-floral-print-cultural-celebrations-1219826659.jpg?v=1770799664&width=1080" alt="Boys Kurta">
+            </div>
+            <div class="product-details">
+                <h3>Kids Silk Kurta & Royal Dhoti Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,199</span><span class="old-price">₹2,399</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://diademstore.com/cdn/shop/files/Front_6.jpg?v=1765528575" alt="Boys Sherwani">
+            </div>
+            <div class="product-details">
+                <h3>kids Embroidered Wedding Sherwani Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹2,499</span><span class="old-price">₹4,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://cdn.fcglcdn.com/brainbees/images/products/zoom/pine-kids-cotton-woven-full-sleeves-kurta-pyjama-set-with-floral-printed-nehru-jacket-mustard-21994267zzsq.jpg" alt="Boys Nehru Jacket">
+            </div>
+            <div class="product-details">
+                <h3>Cotton Kurta With Floral Nehru Jacket Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,499</span><span class="old-price">₹2,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 2: LITTLE PRINCESS ETHNIC WEAR -->
+    <h2 class="section-title">Little Princess (Girls Ethnic)</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge">Best Seller</span>
+                <img src="https://images.jdmagicbox.com/quickquotes/images_main/kids-banarasi-anarkali-style-lehenga-choli-gbocb9jz.jpg" alt="Girls Lehenga">
+            </div>
+            <div class="product-details">
+                <h3>Mini Ethnic Silk Lehenga Choli Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,799</span><span class="old-price">₹3,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://images.cbazaar.com/images/kids-girls-yellow-georgette-anarkali-suit-KDGSLBS02009887-u.jpg" alt="Girls Anarkali">
+            </div>
+            <div class="product-details">
+                <h3>Georgette Anarkali Suit With Net Dupatta</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,399</span><span class="old-price">₹2,599</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/81Th0h3M+lL._AC_UY1100_.jpg" alt="Girls Sharara">
+            </div>
+            <div class="product-details">
+                <h3>Traditional Rayon Sharara & Kurti Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,299</span><span class="old-price">₹2,299</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 3: BOYS CASUALS & DENIM -->
+    <h2 class="section-title">Boys Cool Casuals</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://images-eu.ssl-images-amazon.com/images/I/51nzVd-FXtL._AC_UL600_SR600,600_.jpg" alt="Boys Denim">
+            </div>
+            <div class="product-details">
+                <h3>Cute Denim Jacket & Joggers Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,299</span><span class="old-price">₹1,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background: #4bc0c0;">100% Cotton</span>
+                <img src="https://m.media-amazon.com/images/I/71gYx26837L._AC_UY1100_.jpg" alt="Boys Shirt">
+            </div>
+            <div class="product-details">
+                <h3>Premium Checked Cotton Casual Shirt</h3>
+                <div class="price-box">
+                    <span class="current-price">₹699</span><span class="old-price">₹1,299</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://m.media-amazon.com/images/I/61OMi0i7n3L._AC_UY1100_.jpg" alt="Boys Polo and Shorts">
+            </div>
+            <div class="product-details">
+                <h3>Trendy Polo T-Shirt & Denim Shorts Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹899</span><span class="old-price">₹1,599</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 4: GIRLS CUTE DRESSES & FROCKS -->
+    <h2 class="section-title">Girls Pretty Dresses</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://www.fayonkids.com/cdn/shop/files/manufactured-by-fayon-kids-noida-u-p-party-perfect-pink-net-frock-41219969515776_800x.jpg?v=1756714820" alt="Girls Frock">
+            </div>
+            <div class="product-details">
+                <h3>Princess Net Party Wear Birthday Frock</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,499</span><span class="old-price">₹2,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?q=80&w=500" alt="Girls Jumpsuit">
+            </div>
+            <div class="product-details">
+                <h3>Floral Summer Cotton Dress & Cap Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹799</span><span class="old-price">₹1,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background: #ff5e7e;">Cute Look</span>
+                <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?q=80&w=500" alt="Girls Casual Dress">
+            </div>
+            <div class="product-details">
+                <h3>Stylist Denim Top & Polka Dot Skirt Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹999</span><span class="old-price">₹1,799</span>
+                </div>
+                <button class="add-cart-btn" onclick="kidsPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // 'Add to Cart' क्लिक करने का फंक्शन
+    function kidsPageCartUpdate() {
+        alert('Item successfully added to your cart! 🛍️👶🎈');
+        
+        // यह कोड आपके हेडर में 'cart-counter' या 'cart-btn' आईडी को ऑटोमैटिक अपडेट कर देगा
+        const mainNavCart = document.getElementById('cart-counter') || document.getElementById('cart-btn');
+        if(mainNavCart) {
+            let currentCount = parseInt(mainNavCart.innerText.replace(/[^0-9]/g, '')) || 0;
+            currentCount++;
+            mainNavCart.innerText = `Cart (${currentCount})`;
+        }
+    }
+</script>
+<!-- ==================== END OF KIDS' EXCLUSIVE PAGE ==================== -->

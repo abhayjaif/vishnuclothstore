@@ -1,0 +1,407 @@
+<!-- ==================== MAIN CONTENT (WOMEN'S EXCLUSIVE PAGE) ==================== -->
+<!-- Google Fonts और CSS Styles -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --women-primary: #58111A;  /* Deep Rose / Maroon (Luxury Indian Bridal Touch) */
+        --women-accent: #e5c158;   /* Bright Festive Gold */
+        --light-bg: #fffbfb;       /* Soft Pinkish/White Warm Background */
+        --text-dark: #2c1a1d;
+        --text-muted: #8e7a7c;
+        --shadow: 0 10px 30px rgba(88, 17, 26, 0.06);
+    }
+
+    .women-page-container {
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 0 25px;
+        font-family: 'Montserrat', sans-serif;
+        color: var(--text-dark);
+        background-color: #fff;
+    }
+
+    /* ==================== HERO BANNER ==================== */
+    .women-hero {
+        background: linear-gradient(rgba(44, 8, 13, 0.65), rgba(88, 17, 26, 0.4)), 
+                    url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1600') no-repeat center center/cover;
+        height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .women-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+    }
+
+    .women-hero p {
+        font-size: 1.2rem;
+        color: var(--women-accent);
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    .women-hero .cta-btn {
+        background: transparent;
+        color: white;
+        border: 2px solid var(--women-accent);
+        padding: 12px 35px;
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .women-hero .cta-btn:hover {
+        background: var(--women-accent);
+        color: var(--women-primary);
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        text-align: center;
+        margin: 70px 0 40px;
+        color: var(--women-primary);
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--women-accent);
+        margin: 12px auto 0;
+    }
+
+    /* ==================== PRODUCT GRID & CARDS ==================== */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        margin-bottom: 30px;
+    }
+
+    .product-card {
+        background: #fff;
+        border: 1px solid #f5ebeb;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(88, 17, 26, 0.12);
+    }
+
+    .img-container {
+        height: 420px;
+        overflow: hidden;
+        background-color: var(--light-bg);
+        position: relative;
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .img-container img {
+        transform: scale(1.06);
+    }
+
+    .tag-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--women-primary);
+        color: var(--women-accent);
+        padding: 4px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 2px;
+    }
+
+    .product-details {
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .product-details h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.4;
+    }
+
+    .price-box {
+        margin-bottom: 18px;
+    }
+
+    .current-price {
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--women-primary);
+    }
+
+    .old-price {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+        margin-left: 10px;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+        background: var(--women-primary);
+        color: white;
+        border: none;
+        padding: 13px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s;
+        border-radius: 4px;
+    }
+
+    .add-cart-btn:hover {
+        background: var(--women-accent);
+        color: var(--women-primary);
+    }
+</style>
+
+<!-- Women's Hero Banner -->
+<section class="women-hero">
+    <h1>Elegance In Every Weave</h1>
+    <p>Celebrate Grace, Tradition & Modern Indian Luxury | Up to 50% Off</p>
+    <a href="#bridal-section" class="cta-btn">Explore Wardrobe</a>
+</section>
+
+<main class="women-page-container">
+
+    <!-- SECTION 1: ROYAL BRIDAL & LEHENGA COLLECTION -->
+    <h2 class="section-title" id="bridal-section">Royal Lehengas & Gowns</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge">Bridal Special</span>
+                <img src="https://www.urbandulhaniya.com/cdn/shop/files/IMG_4335_JPG.jpg?v=1778580422">
+            </div>
+            <div class="product-details">
+                <h3>Heavy Embroidered Heritage Bridal Lehenga</h3>
+                <div class="price-box">
+                    <span class="current-price">₹18,500</span><span class="old-price">₹35,000</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://looknbookart.com/cdn/shop/files/cream-color-georgette-floral-print-with-lace-border-lehenga-choli-by-looknbook-art_c2b2ecfe-1710-4c31-9dab-66f2530ea421.jpg?v=1741085698h">
+            </div>
+            <div class="product-details">
+                <h3>Floral Georgette Sangeet Lehenga Choli</h3>
+                <div class="price-box">
+                    <span class="current-price">₹6,999</span><span class="old-price">12,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://www.royalexport.in/product-img/royal-9000-velvet-gown-with-in-1745484898.jpg" alt="Anarkali Gown">
+            </div>
+            <div class="product-details">
+                <h3>Royal Velvet Floor Length Festive Gown</h3>
+                <div class="price-box">
+                    <span class="current-price">₹4,499</span><span class="old-price">₹8,500</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 2: TRADITIONAL HERITAGE SAREES -->
+    <h2 class="section-title">Traditional Heritage Sarees</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge" style="background:#e5c158; color:#58111A;">Pure Silk</span>
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=500" alt="Banarasi Saree">
+            </div>
+            <div class="product-details">
+                <h3>Handwoven Banarasi Katan Silk Saree</h3>
+                <div class="price-box">
+                    <span class="current-price">₹5,499</span><span class="old-price">₹9,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://www.clohi.in/cdn/shop/files/classic-red-bandhani-saree-with-golden-rajasthani-zari-motifs-3594707.jpg?v=1752131947" alt="Bandhani Saree">
+            </div>
+            <div class="product-details">
+                <h3>Traditional Rajasthani Bandhani Saree</h3>
+                <div class="price-box">
+                    <span class="current-price">₹3,200</span><span class="old-price">₹5,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://aham.store/cdn/shop/files/IMG_0536_eb94f0ed-8238-461f-93b6-bac8f51dafbe.jpg?v=1731473633&width=1920" alt="Organza Saree">
+            </div>
+            <div class="product-details">
+                <h3>Premium Organza Saree with Handwork Border</h3>
+                <div class="price-box">
+                    <span class="current-price">₹2,499</span><span class="old-price">₹4,500</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 3: FESTIVE ANARKALI & KURTA SETS -->
+    <h2 class="section-title">Designer Kurta Sets & Anarkalis</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://5.imimg.com/data5/ECOM/Default/2022/6/UE/UL/PL/58658495/1607693833566-whatsapp-image-2020-12-11-at-17-15-58-originnm80prcnt-500x500.jpg" alt="Anarkali Suit">
+            </div>
+            <div class="product-details">
+                <h3>Premium Rayon Anarkali Kurta With Dupatta</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,899</span><span class="old-price">₹3,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <span class="tag-badge">Trending</span>
+                <img src="https://assets0.mirraw.com/images/12448887/image_zoom.jpeg?1715330615" alt="Straight Kurta">
+            </div>
+            <div class="product-details">
+                <h3>Pure Cotton Straight Palazzo Suit Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,499</span><span class="old-price">₹2,799</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://assets0.mirraw.com/images/13638898/image_original_zoom.jpeg?17655388490" alt="Sharara Set">
+            </div>
+            <div class="product-details">
+                <h3>Festive Silk Blend Sharara Suit Combo</h3>
+                <div class="price-box">
+                    <span class="current-price">₹2,799</span><span class="old-price">₹4,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 4: MODERN INDO-WESTERN & FUSION WEAR -->
+    <h2 class="section-title">Indo-Western & Fusion Wear</h2>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://diademstore.com/cdn/shop/files/ChatGPTImageMay16_2026_02_17_56PM.png?v=1779177020" alt="Western Dress">
+            </div>
+            <div class="product-details">
+                <h3>Elegant Georgette Evening Party Dress</h3>
+                <div class="price-box">
+                    <span class="current-price">₹2,199</span><span class="old-price">₹3,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://claura.in/cdn/shop/files/D-cord-117-blue_2.jpg?v=1728043258" alt="Fusion Co-ord">
+            </div>
+            <div class="product-details">
+                <h3>Ethnic Print Premium Cotton Co-ord Set</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,699</span><span class="old-price">₹2,999</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="img-container">
+                <img src="https://img1.junaroad.com/uiproducts/22511532/pri_175_p-1779379637.jpg" alt="Floral Dress">
+            </div>
+            <div class="product-details">
+                <h3>Summer Special Chiffon Maxi Dress</h3>
+                <div class="price-box">
+                    <span class="current-price">₹1,299</span><span class="old-price">₹2,499</span>
+                </div>
+                <button class="add-cart-btn" onclick="womenPageCartUpdate()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // 'Add to Cart' क्लिक करने का फंक्शन
+    function womenPageCartUpdate() {
+        alert('Aapka single-choice product cart mein jod diya gaya hai! 🛍️✨');
+        
+        // यह कोड आपके मौजूदा हेडर में 'cart-counter' आईडी को ऑटोमैटिक अपडेट कर देगा
+        const mainNavCart = document.getElementById('cart-counter');
+        if(mainNavCart) {
+            let currentCount = parseInt(mainNavCart.innerText.replace(/[^0-9]/g, '')) || 0;
+            currentCount++;
+            mainNavCart.innerText = `Cart (${currentCount})`;
+        }
+    }
+</script>
+<!-- ==================== END OF WOMEN'S EXCLUSIVE PAGE ==================== -->
